@@ -1,0 +1,10 @@
+# 設定画面から書き出したバックアップ（個人情報を含むためコミットしない）
+shukatsu-autofill*.json
+*.backup.json
+
+# OS / エディタ
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+*.tmp

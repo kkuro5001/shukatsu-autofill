@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>就活オートフィル 設定</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>就活オートフィル</h1>
+      <p class="lead">ここで登録した内容が、ツールバーのアイコンをクリック（または <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>）したときに、開いているページのフォームへ入力されます。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="form" autocomplete="off">
+      <div id="sections"></div>
+
+      <section class="card">
+        <h2>カスタム項目</h2>
+        <p class="hint">上にない項目（例：TOEICスコア、高校名、趣味）を追加できます。項目名・name属性・見出しに「キーワード」のどれかが含まれる欄に入力されます。キーワードはカンマ区切りです。</p>
+        <div id="customList"></div>
+        <button type="button" id="addCustom" class="ghost">＋ 項目を追加</button>
+      </section>
+
+      <section class="card">
+        <h2>動作設定</h2>
+        <label class="check"><input type="checkbox" id="overwrite"> すでに入力されている欄も上書きする</label>
+        <label class="check"><input type="checkbox" id="highlight" checked> 入力した欄を一瞬枠で囲んで知らせる</label>
+      </section>
+
+      <section class="card">
+        <h2>保存場所</h2>
+        <label class="switch-row">
+          <span class="switch"><input type="checkbox" id="useSync"><span class="slider"></span></span>
+          <span>
+            <strong>Googleアカウントで同期する</strong><br>
+            <small class="muted">オンにすると、同じGoogleアカウントでログインしている他のPCのChromeにも入力内容が同期されます。Chromeの同期設定で「拡張機能」がオンになっている必要があります。</small>
+          </span>
+        </label>
+        <p id="syncState" class="sync-state"></p>
+      </section>
+
+      <section class="card">
+        <h2>バックアップ</h2>
+        <p class="hint">ファイルに書き出しておけば、拡張機能を入れ直したときや別のPCでも読み込んで使えます。</p>
+        <div class="row-buttons">
+          <button type="button" id="export" class="ghost">JSONで書き出す</button>
+          <button type="button" id="importBtn" class="ghost">JSONを読み込む</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+          <a class="ghost button" href="test.html" target="_blank">テストページで試す</a>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <dialog id="conflictDialog" class="dialog">
+    <form method="dialog">
+      <h3>同期済みのデータがあります</h3>
+      <p>Googleアカウントには、他のPCで保存した入力内容がすでにあります。どちらを使いますか？</p>
+      <div class="dialog-buttons">
+        <button value="remote" class="primary">同期済みの内容を使う</button>
+        <button value="local">このPCの内容で上書きする</button>
+        <button value="cancel">やめる</button>
+      </div>
+      <p class="muted small">「このPCの内容で上書き」を選ぶと、他のPCの内容は消えます。</p>
+    </form>
+  </dialog>
+
+  <div class="savebar">
+    <div class="wrap savebar-inner">
+      <span id="status" class="status" role="status"></span>
+      <button type="button" id="save" class="primary">保存する</button>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>就活オートフィル テストページ</title>
+  <style>
+    body { font: 14px/1.6 "Yu Gothic UI", "Meiryo", sans-serif; max-width: 860px; margin: 20px auto; padding: 0 20px; color: #1f2328; }
+    h2 { border-left: 4px solid #2f6fde; padding-left: 8px; font-size: 16px; margin-top: 32px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #d8dee4; padding: 8px; text-align: left; }
+    th { background: #f4f5f7; width: 180px; font-weight: 600; }
+    input[type=text], input[type=tel], input[type=email] { padding: 4px 6px; }
+    .bar { position: sticky; top: 0; background: #fff; padding: 10px 0; border-bottom: 1px solid #d8dee4; display: flex; gap: 10px; align-items: center; }
+    button { padding: 8px 16px; font: inherit; cursor: pointer; }
+    .div-form .item { margin-bottom: 12px; }
+    .div-form .ttl { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button id="run">保存した内容でテスト入力</button>
+    <button id="reset">リセット</button>
+    <span id="result"></span>
+  </div>
+  <p>よくある就活サイトの入力フォームを再現したページです。設定を保存してから上のボタンを押すと、拡張機能と同じ処理で入力されます。</p>
+
+  <h2>パターンA：表形式（姓・名 分割、電話 3 分割、生年月日プルダウン）</h2>
+  <form>
+    <table>
+      <tr><th>氏名 <span>必須</span></th><td>姓 <input type="text" name="sei" size="10"> 名 <input type="text" name="mei" size="10"></td></tr>
+      <tr><th>フリガナ</th><td>セイ <input type="text" name="sei_kana" size="10"> メイ <input type="text" name="mei_kana" size="10"></td></tr>
+      <tr><th>生年月日</th><td>
+        <select name="birth_y"><option value="">----</option></select>年
+        <select name="birth_m"><option value="">--</option></select>月
+        <select name="birth_d"><option value="">--</option></select>日
+      </td></tr>
+      <tr><th>性別</th><td><label><input type="radio" name="sex" value="1"> 男性</label> <label><input type="radio" name="sex" value="2"> 女性</label></td></tr>
+      <tr><th>郵便番号</th><td>〒 <input type="text" name="zip1" size="4" maxlength="3"> - <input type="text" name="zip2" size="5" maxlength="4"></td></tr>
+      <tr><th>都道府県</th><td><select name="pref" id="prefA"><option value="">選択してください</option></select></td></tr>
+      <tr><th>市区町村</th><td><input type="text" name="address1" size="40"></td></tr>
+      <tr><th>番地</th><td><input type="text" name="address2" size="40"></td></tr>
+      <tr><th>建物名</th><td><input type="text" name="address3" size="40"></td></tr>
+      <tr><th>携帯電話</th><td><input type="tel" name="mtel1" size="4"> - <input type="tel" name="mtel2" size="5"> - <input type="tel" name="mtel3" size="5"></td></tr>
+      <tr><th>メールアドレス</th><td><input type="text" name="mail" size="40"></td></tr>
+      <tr><th>メールアドレス（確認用）</th><td><input type="text" name="mail_conf" size="40"></td></tr>
+      <tr><th>大学名</th><td><input type="text" name="school_name" size="40"></td></tr>
+      <tr><th>学部</th><td><input type="text" name="gakubu" size="30"></td></tr>
+      <tr><th>学科</th><td><input type="text" name="gakka" size="30"></td></tr>
+      <tr><th>卒業予定年月</th><td>
+        <select name="grad_y"><option value="">----</option><option>2026</option><option>2027</option><option>2028</option></select>年
+        <select name="grad_m"><option value="">--</option><option>3</option><option>9</option></select>月
+      </td></tr>
+      <tr><th>文理区分</th><td><label><input type="radio" name="bunri" value="1">文系</label><label><input type="radio" name="bunri" value="2">理系</label></td></tr>
+    </table>
+  </form>
+
+  <h2>パターンB：ラベル形式（1 欄入力、ひらがな指定、ハイフンなし）</h2>
+  <form class="div-form">
+    <div class="item"><label for="b_name" class="ttl">お名前</label><br><input type="text" id="b_name"></div>
+    <div class="item"><label for="b_kana" class="ttl">ふりがな</label><br><input type="text" id="b_kana"></div>
+    <div class="item"><label for="b_birth" class="ttl">生年月日</label><br><input type="date" id="b_birth"></div>
+    <div class="item"><label for="b_gender" class="ttl">性別</label><br><select id="b_gender"><option value="">選択</option><option value="M">男</option><option value="F">女</option></select></div>
+    <div class="item"><label for="b_zip" class="ttl">郵便番号（ハイフンなし）</label><br><input type="text" id="b_zip" maxlength="7" placeholder="1234567"></div>
+    <div class="item"><label for="b_pref" class="ttl">都道府県</label><br><select id="b_pref"><option value="">選択</option><option value="13">東京</option><option value="26">京都</option><option value="27">大阪</option></select></div>
+    <div class="item"><label for="b_addr" class="ttl">住所</label><br><input type="text" id="b_addr" size="50"></div>
+    <div class="item"><label for="b_tel" class="ttl">電話番号</label><br><input type="tel" id="b_tel" placeholder="09012345678"></div>
+    <div class="item"><label for="b_email" class="ttl">E-mail</label><br><input type="email" id="b_email" size="40"></div>
+    <div class="item"><label for="b_univ" class="ttl">学校名</label><br><input type="text" id="b_univ" size="40"></div>
+    <div class="item"><label for="b_fac" class="ttl">学部・学科</label><br><input type="text" id="b_fac" size="40"></div>
+    <div class="item"><label for="b_grad" class="ttl">卒業予定</label><br><select id="b_grad"><option value="">選択</option><option value="1">2026年3月卒業見込</option><option value="2">2027年3月卒業見込</option><option value="3">2028年3月卒業見込</option></select></div>
+    <div class="item"><label for="b_pw" class="ttl">パスワード（入力されないこと）</label><br><input type="password" id="b_pw"></div>
+  </form>
+
+  <h2>パターンC：dl 形式（属性名だけが手がかり）</h2>
+  <form>
+    <dl>
+      <dt>氏名（カナ）</dt><dd><input type="text" name="last_name_kana"> <input type="text" name="first_name_kana"></dd>
+      <dt>氏名（ローマ字）</dt><dd><input type="text" name="name_roma1"> <input type="text" name="name_roma2"></dd>
+      <dt>携帯電話番号</dt><dd><input type="text" name="mobile"></dd>
+      <dt>住所（カナ）※入力されないこと</dt><dd><input type="text" name="address_kana"></dd>
+    </dl>
+  </form>
+
+  <h2>パターンD：学校を選択式で選ぶフォーム（選択肢が後から読み込まれる）</h2>
+  <form>
+    <table>
+      <tr><th>漢字氏名</th><td>姓 <input type="text" name="d_kanji_sei"> 名 <input type="text" name="d_kanji_mei"></td></tr>
+      <tr><th>カナ氏名</th><td>姓 <input type="text" name="d_kana_sei"> 名 <input type="text" name="d_kana_mei"></td></tr>
+      <tr><th>性別</th><td><input type="radio" name="d_seibetsu" id="d_m" value="1"><label for="d_m">男性</label> <input type="radio" name="d_seibetsu" id="d_f" value="2"><label for="d_f">女性</label></td></tr>
+      <tr><th>生年月日</th><td><select name="d_bd_y"><option value="">--</option></select> <select name="d_bd_m"><option value="">--</option></select> <select name="d_bd_d"><option value="">--</option></select></td></tr>
+      <tr><th>郵便番号</th><td><input type="text" name="d_zip" maxlength="7" placeholder="例）1000005"></td></tr>
+      <tr><th>都道府県</th><td><select id="d_pref" name="d_pref"><option value="">選択してください</option></select></td></tr>
+      <tr><th>市区町村</th><td><input type="text" name="d_city"></td></tr>
+      <tr><th>町域・番地</th><td><input type="text" name="d_town"></td></tr>
+      <tr><th>携帯電話番号</th><td><input type="tel" name="d_keitai"></td></tr>
+      <tr><th>メールアドレス</th><td><input type="text" name="d_mail1"></td></tr>
+      <tr><th>メールアドレス確認用</th><td><input type="text" name="d_mail2"></td></tr>
+      <tr><th>学校区分</th><td><select id="d_type" name="d_school_kbn"><option value="">選択</option><option value="1">大学</option><option value="2">大学院</option><option value="3">短期大学</option></select></td></tr>
+      <tr><th>設置区分</th><td><select id="d_estab" name="d_setti"><option value="">選択</option><option value="1">国立</option><option value="2">公立</option><option value="3">私立</option></select></td></tr>
+      <tr><th>学校の頭文字</th><td><select id="d_initial" name="d_initial"><option value="">選択</option><option value="と">と</option><option value="ま">ま</option><option value="や">や</option></select></td></tr>
+      <tr><th>学校</th><td><select id="d_school" name="d_school"><option value="">選択してください</option></select></td></tr>
+      <tr><th>学部</th><td><select id="d_fac" name="d_fac"><option value="">選択してください</option></select></td></tr>
+      <tr><th>学科</th><td><select id="d_dep" name="d_dep"><option value="">選択してください</option></select></td></tr>
+      <tr><th>卒業年月</th><td><select name="d_grad_y"><option value="">--</option><option>2026</option><option>2027</option></select>年 <select name="d_grad_m"><option value="">--</option><option>3</option><option>9</option></select>月</td></tr>
+      <tr><th>ゼミ・研究室</th><td><input type="text" name="d_zemi" size="40"></td></tr>
+      <tr><th>クラブ・サークル</th><td><input type="text" name="d_club" size="40"></td></tr>
+      <tr><th>卒業高校の都道府県</th><td><select id="d_hspref" name="d_hs_pref"><option value="">選択してください</option></select></td></tr>
+      <tr><th>高校名の一部</th><td><input type="text" name="d_hs_kw" size="30"> <button type="button">検索</button></td></tr>
+    </table>
+  </form>
+
+  <script src="fill.js"></script>
+  <script src="storage.js"></script>
+  <script src="test.js"></script>
+</body>
+</html>

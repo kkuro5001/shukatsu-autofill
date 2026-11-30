@@ -1,0 +1,92 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #fff;
+  --text: #1f2328;
+  --muted: #656d76;
+  --line: #d8dee4;
+  --accent: #2f6fde;
+  --accent-dark: #1f56b5;
+  --ok: #1a7f37;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  padding-bottom: 80px;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+.top { background: var(--accent); color: #fff; padding: 24px 0 20px; margin-bottom: 20px; }
+.top h1 { margin: 0 0 6px; font-size: 22px; }
+.lead { margin: 0; opacity: .92; }
+kbd {
+  background: rgba(255,255,255,.2); border-radius: 4px; padding: 0 5px;
+  font: 12px ui-monospace, monospace;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px 20px;
+  margin-bottom: 16px;
+}
+.card h2 { margin: 0 0 12px; font-size: 16px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 16px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.wide { grid-column: 1 / -1; }
+.field label { font-weight: 600; font-size: 13px; }
+.field small { color: var(--muted); font-size: 12px; }
+input[type=text], input[type=tel], input[type=email], input[type=date], input[type=month], select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+input:focus, select:focus { outline: 2px solid rgba(47,111,222,.35); border-color: var(--accent); }
+.hint { color: var(--muted); margin: -4px 0 12px; font-size: 13px; }
+.check { display: flex; gap: 8px; align-items: center; margin: 6px 0; cursor: pointer; }
+.custom-row { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+.custom-head { font-size: 12px; color: var(--muted); font-weight: 600; }
+button, .button {
+  font: inherit; border-radius: 6px; padding: 8px 14px; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; color: var(--text); text-decoration: none; display: inline-block;
+}
+button:hover, .button:hover { background: #f0f3f6; }
+.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; padding: 9px 26px; }
+.primary:hover { background: var(--accent-dark); }
+.del { color: #cf222e; padding: 6px 10px; }
+.row-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.savebar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 10px 0;
+}
+.savebar-inner { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+.status { color: var(--ok); font-weight: 600; }
+.muted { color: var(--muted); }
+.switch-row { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+.switch { position: relative; flex: none; width: 44px; height: 24px; margin-top: 2px; }
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.slider {
+  position: absolute; inset: 0; background: #c4cbd3; border-radius: 24px; transition: background .2s;
+}
+.slider::before {
+  content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+  background: #fff; border-radius: 50%; transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:checked + .slider::before { transform: translateX(20px); }
+.switch input:focus-visible + .slider { outline: 2px solid rgba(47,111,222,.5); outline-offset: 2px; }
+.switch input:disabled + .slider { opacity: .5; }
+.sync-state { margin: 12px 0 0; padding: 8px 12px; background: #f4f5f7; border-radius: 6px; font-size: 13px; }
+.dialog { border: none; border-radius: 12px; padding: 22px 24px; max-width: 460px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.dialog::backdrop { background: rgba(0,0,0,.35); }
+.dialog h3 { margin: 0 0 8px; font-size: 16px; }
+.dialog-buttons { display: flex; flex-direction: column; gap: 8px; margin: 16px 0 8px; }
+.small { font-size: 12px; margin: 0; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .custom-row { grid-template-columns: 1fr; }
+}
