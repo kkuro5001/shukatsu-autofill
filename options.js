@@ -29,6 +29,7 @@ const SECTIONS = [
       { key: 'mobile', label: '携帯電話番号', type: 'tel', ph: '090-1234-5678', hint: 'ハイフン区切りで入力すると、3分割の欄にも対応できます' },
       { key: 'tel', label: '自宅電話番号', type: 'tel', ph: '03-1234-5678', hint: '空欄なら携帯番号を使います' },
       { key: 'email', label: 'メールアドレス', type: 'email', ph: 'taro.yamada@example.com', wide: true },
+      { key: 'email2', label: 'メールアドレス2（サブ）', type: 'email', ph: 'taro.sub@example.com', wide: true, hint: '「メールアドレス2」「サブメール」「予備メール」などの欄に入力します。空欄なら何も入力しません' },
       { key: 'mobileEmail', label: '携帯メールアドレス', type: 'email', ph: '空欄ならメールアドレスを使います', wide: true },
     ],
   },

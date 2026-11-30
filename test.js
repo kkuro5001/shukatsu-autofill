@@ -42,7 +42,7 @@
     profile: {
       lastName: '山田', firstName: '太郎', lastKana: 'ヤマダ', firstKana: 'タロウ',
       lastRoma: 'YAMADA', firstRoma: 'TARO', birthday: '2004-04-15', gender: '男性',
-      mobile: '090-1234-5678', tel: '', email: 'taro.yamada@example.com', mobileEmail: '',
+      mobile: '090-1234-5678', tel: '', email: 'taro.yamada@example.com', email2: 'taro.sub@example.com', mobileEmail: '',
       zip: '100-0005', pref: '東京都', city: '千代田区', street: '丸の内1-2-3', building: 'サンプルマンション101',
       university: '〇〇大学', faculty: '経済学部', department: '経済学科', graduation: '2027-03', bunri: '文系',
       schoolType: '大学', establishment: '私立', schoolInitial: 'ま', seminar: '〇〇ゼミ', club: 'テニスサークル',

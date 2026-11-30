@@ -141,6 +141,8 @@
     { key: 'seminar', label: /ゼミ|研究室/, attr: /semi|zemi|labo?([^a-z]|$)/ },
     { key: 'club', label: /クラブ|サークル|部活/, attr: /club|circle|bukatsu/ },
     { key: 'mobileEmail', label: /(携帯|モバイル|スマホ|mobile).*(メール|mail)/, attr: /(mobile|keitai|cell)[_-]?mail|mail[_-]?(mobile|keitai)/ },
+    { key: 'email2', label: /(メール|mail)(アドレス|address)?[(]?(2|ii)(?!\d)|(メール|mail).*(サブ|予備)|(サブ|予備|第2|第二|2つ目).*(メール|mail)/, not: /配信|マガジン/,
+      attr: /e?mail[_-]?0?2$|sub[_-]?e?mail|e?mail[_-]?sub|yobi[_-]?mail/ },
     { key: 'email', label: /メール|e-?mail|mail/, not: /配信|マガジン|受信設定|受け取|希望/,
       attr: /mail/, notAttr: /magazine|merumaga|haishin/ },
     { key: 'gender', label: /性別|gender|^sex/, attr: /gender|(^|[^a-z])sex|seibetsu|seibetu/ },
@@ -169,6 +171,8 @@
       attr: /(^|[^a-z])(full|last|first|family|given|l|f)?[_-]?name([^a-z]|$)|shimei|simei|seimei|onamae|^(sei|mei)([_\-[\d]|$)|[_-](sei|mei)$|family-name|given-name/,
       notAttr: /school|univ|college|faculty|gakubu|gakka|company|corp|kana|furi|yomi|roma|user|login|nick|file|mail|pref|city|zip|dept|major|addr/ },
   ];
+
+  const EMAIL_KEYS = ['email', 'email2', 'mobileEmail'];
 
   const hitLabel = (r, t) => r.label && t && r.label.test(t) && !(r.not && r.not.test(t));
   const hitAttr = (r, attrs) => r.attr && attrs.some((a) => r.attr.test(a)) && !(r.notAttr && attrs.some((a) => r.notAttr.test(a)));
@@ -203,6 +207,12 @@
       else if (ROMA_RE.test(d.nCtx) || d.attrs.some((a) => ROMA_ATTR.test(a))) key = 'roma';
     }
     if (['name', 'kana', 'roma'].includes(key)) key = subName(key, d) || key;
+    // 「確認用」「再入力」の欄は、直前のメール欄と同じものを入れる（後で決定）
+    if (EMAIL_KEYS.includes(key) &&
+      (/確認|再入力|再度|もう一度|2回目|confirm/.test(d.nOwn + d.nCtx) ||
+        d.attrs.some((a) => /conf|check|again|re[_-]?enter|retype|verify|kakunin/.test(a)))) {
+      key = 'emailConfirm';
+    }
     return key || null;
   }
 
@@ -394,7 +404,7 @@
       if (/ふりがな|ひらがな|かな|せい|めい/.test(raw)) return toHira(v);
       return v;
     }
-    if (['email', 'mobileEmail', 'zip', 'tel', 'mobile', 'birthday', 'graduation'].includes(key)) return v;
+    if (['email', 'email2', 'mobileEmail', 'zip', 'tel', 'mobile', 'birthday', 'graduation'].includes(key)) return v;
     if (/全角/.test(own) || (/全角/.test(raw) && !/半角/.test(raw))) return toFull(v);
     if (/半角/.test(own) && /^(city|street|building|address|(last|first)?roma)$/i.test(key)) return toHalfAscii(v);
     return v;
@@ -484,6 +494,13 @@
         const d = describe(el);
         items.push({ el, d, key: classify(el, d, customs) });
       }
+
+      // 確認用メール欄 → 直前のメール欄と同じ種類にする
+      let lastEmail = 'email';
+      items.forEach((it) => {
+        if (EMAIL_KEYS.includes(it.key)) lastEmail = it.key;
+        else if (it.key === 'emailConfirm') it.key = lastEmail;
+      });
 
       // 「姓」だけ判定できて隣の欄が不明…のような場合、隣を「名」とみなす
       const BASE = { name: 'Name', kana: 'Kana', roma: 'Roma' };
