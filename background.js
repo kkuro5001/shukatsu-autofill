@@ -38,6 +38,7 @@ async function runFill(tab) {
     const count = results.reduce((sum, r) => sum + (Number(r.result) || 0), 0);
     showBadge(tab.id, String(count), count > 0 ? '#1a7f37' : '#6e7781');
   } catch (e) {
+    // chrome:// のページ、Chrome ウェブストアなどは拡張機能から操作できない
     console.warn('[就活オートフィル] 入力できませんでした:', e);
     showBadge(tab.id, '×', '#cf222e');
   }
