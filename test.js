@@ -62,12 +62,14 @@
     return SAMPLE; // 未設定のときはサンプルデータで試す
   }
 
-  q('#run').addEventListener('click', async () => {
+  async function run() {
     const d = await load();
     q('#result').textContent = '入力中…';
     const n = await window.__shukatsuFill(d.profile, d.custom, d.settings);
     q('#result').textContent = `${n} 項目を入力しました` + (d === SAMPLE ? '（未設定のためサンプルデータを使用）' : '');
-  });
+    return n;
+  }
+  q('#run').addEventListener('click', run);
   q('#reset').addEventListener('click', () => {
     document.querySelectorAll('form').forEach((f) => f.reset());
     q('#result').textContent = '';
